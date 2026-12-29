@@ -7,7 +7,7 @@
                 "nf-core": {
                     "bbmap/repair": {
                         "branch": "master",
-                        "git_sha": "41dfa3f7c0ffabb96a6a813fe321c6d1cc5b6e46",
+                        "git_sha": "2feea2e2664753945a8c8dd40248d2c5f603db5a",
                         "installed_by": ["modules"]
                     },
                     "fastqc": {

@@ -6,6 +6,7 @@
 include { FQ_LINT                 } from '../modules/nf-core/fq/lint/main'
 include { FASTQ_PASSTHROUGH       } from '../modules/local/fastq_passthrough/main'
 include { FASTQC                  } from '../modules/nf-core/fastqc/main'
+include { FASTQC as FASTQC_BEFORE } from '../modules/nf-core/fastqc/main'
 include { MULTIQC                 } from '../modules/nf-core/multiqc/main'
 include { GZRT                    } from '../modules/nf-core/gzrt/main'
 include { BBMAP_REPAIR            } from '../modules/nf-core/bbmap/repair/main'
@@ -16,6 +17,7 @@ include { softwareVersionsToYAML  } from '../subworkflows/nf-core/utils_nfcore_p
 include { methodsDescriptionText  } from '../subworkflows/local/utils_nfcore_fastqrepair_pipeline'
 include { isFastqFileEmpty        } from '../subworkflows/local/utils_nfcore_fastqrepair_pipeline'
 include { fqLintPassed            } from '../subworkflows/local/utils_nfcore_fastqrepair_pipeline'
+include { repairSummaryRow        } from '../subworkflows/local/utils_nfcore_fastqrepair_pipeline'
 
 
 /*
@@ -112,6 +114,15 @@ workflow FASTQREPAIR {
     all_ids.minus(subset_ids).subscribe{ id_list -> if (id_list.size > 0) log.warn "FASTQ files with the following meta.ids are empty: ${id_list.join(', ')}" }
 
     //
+    // Optional QC of the recovered, not yet repaired, reads. The input files are not used because
+    // FastQC fails on truncated gzip files
+    //
+    if (params.fastqc_before) {
+        FASTQC_BEFORE ( ch_tobewiped_fastq )
+        ch_multiqc_files = ch_multiqc_files.mix(FASTQC_BEFORE.out.zip.map{ _meta, file -> file })
+    }
+
+    //
     // Make fastq compliant and wipe bad characters
     //
     ch_repaired_fastq = channel.empty()
@@ -119,8 +130,7 @@ workflow FASTQREPAIR {
     ch_versions = ch_versions.mix(FASTQ_REPAIR_WIPERTOOLS.out.versions.first())
 
     FASTQ_REPAIR_WIPERTOOLS.out.wiped_fastq
-    | map { meta, fq -> [meta.subMap('sample_id', 'single_end'), fq]}
-    | map { meta, fq -> [['id':meta.sample_id, 'single_end':meta.single_end], fq]}
+    | map { meta, fq -> [['id':meta.sample_id, 'single_end':meta.single_end], meta.mate, fq]}
     | branch { item ->
         single_end: item[0].single_end == true
         paired_end: item[0].single_end == false }
@@ -128,16 +138,21 @@ workflow FASTQREPAIR {
 
     // Group paired-reads by 'sample_id' and rename keys
     ch_repaired_fastq_paired_end = channel.empty()
+    // the mates are sorted by their position in the input: they arrive in task completion order
     ch_repaired_fastq.paired_end
     | groupTuple
+    | map { meta, mates, fqs -> [meta, [mates, fqs].transpose().sort { pair -> pair[0] }.collect { pair -> pair[1] }] }
     | set { ch_repaired_fastq_paired_end }
+
+    ch_repaired_fastq_single_end = ch_repaired_fastq.single_end.map { meta, _mate, fq -> [meta, fq] }
 
     // Settle reads pairing (re-pair, optional)
     //
+    ch_bbmap_log = channel.empty()  // channel: repair.sh log of the re-paired samples
     if (!params.skip_bbmap_repair) {
         // Re-pair reads
-        BBMAP_REPAIR (ch_repaired_fastq_paired_end, false)
-        ch_versions = ch_versions.mix(BBMAP_REPAIR.out.versions.first())
+        BBMAP_REPAIR (ch_repaired_fastq_paired_end)
+        ch_bbmap_log = BBMAP_REPAIR.out.log
 
         ch_repaired_fastq_paired_end_singleton = channel.empty()
         BBMAP_REPAIR.out.repaired
@@ -146,9 +161,9 @@ workflow FASTQREPAIR {
         | map { meta, fq -> [meta, fq.flatten()] }
         | set { ch_repaired_fastq_paired_end_singleton }
 
-        ch_final = ch_repaired_fastq_paired_end_singleton.concat(ch_repaired_fastq.single_end)
+        ch_final = ch_repaired_fastq_paired_end_singleton.concat(ch_repaired_fastq_single_end)
     } else {
-        ch_final = ch_repaired_fastq_paired_end.concat(ch_repaired_fastq.single_end)
+        ch_final = ch_repaired_fastq_paired_end.concat(ch_repaired_fastq_single_end)
     }
 
     // Samples that passed fq lint were not repaired, but are part of the output like the others
@@ -182,6 +197,40 @@ workflow FASTQREPAIR {
             )
         ch_multiqc_files = ch_multiqc_files.mix(ch_fq_lint_table)
     }
+
+    //
+    // Repair statistics of each repaired sample, published and shown in MultiQC
+    //
+    ch_repair_summary = FASTQ_REPAIR_WIPERTOOLS.out.report
+        .groupTuple()
+        .join(ch_bbmap_log, remainder: true)
+        .map { row ->
+            // there is no log for single-end samples, nor with --skip_bbmap_repair
+            def (meta, reports) = row
+            def bbmap_log = row.size() > 2 ? row[2] : null
+            repairSummaryRow(meta.id, reports.collect { report -> report.text }, bbmap_log?.text)
+        }
+        .collectFile(
+            name: 'fastq_repair_summary_mqc.tsv',
+            storeDir: "${outdir}/QC/repair_summary",
+            seed: [
+                "# id: 'fastq_repair_summary'",
+                "# section_name: 'FASTQ repair summary'",
+                "# description: 'Reads of each repaired sample, both mates included. Samples that passed fq lint are not repaired and not listed.'",
+                "# format: 'tsv'",
+                "# plot_type: 'table'",
+                "# headers:",
+                "#     'Reads in': { description: 'Reads given to FastqWiper, estimated as non-blank lines / 4', format: '{:,.0f}' }",
+                "#     'Reads out': { description: 'Reads kept', format: '{:,.0f}' }",
+                "#     'Reads dropped': { description: 'Malformed reads discarded by FastqWiper', format: '{:,.0f}' }",
+                "#     'Headers fixed': { description: 'Read headers fixed by FastqWiper', format: '{:,.0f}' }",
+                "#     'Unpaired removed': { description: 'Reads without a mate, moved to the singleton file by BBMap', format: '{:,.0f}' }",
+                "Sample\tReads in\tReads out\tReads dropped\tHeaders fixed\tUnpaired removed",
+            ].join("\n"),
+            sort: true,
+            newLine: true
+        )
+    ch_multiqc_files = ch_multiqc_files.mix(ch_repair_summary)
 
     //
     // Samplesheet of the reads in <outdir>/repaired, to be used as --input of a downstream pipeline.
