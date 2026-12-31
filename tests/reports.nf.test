@@ -17,14 +17,13 @@ nextflow_pipeline {
                 samplesheet.text = [
                     "sample,fastq_1,fastq_2",
                     "broken_pe,${fixtures}/broken_pe_1.fastq,${fixtures}/broken_pe_2.fastq",
-                    "broken_se,${fixtures}/broken_se.fastq,"
+                    "broken_se,${fixtures}/broken_se.fastq,",
+                    "clean_se,${fixtures}/clean_se.fastq,"
                 ].join("\n") + "\n"
 
                 input         = samplesheet.absolutePath
                 outdir        = "$outputDir"
                 fastqc_before = true
-                // FastqWiper splits by lines: with more chunks, the reads of such tiny files would be cut
-                num_splits    = 1
             }
         }
 
@@ -48,7 +47,10 @@ nextflow_pipeline {
                 { assert path("$outputDir/QC/multiqc/multiqc_report.html").text.contains("FASTQ repair summary") },
                 { assert file("$outputDir/QC/fastqc/broken_pe_before_1_fastqc.html").exists() },
                 { assert file("$outputDir/QC/fastqc/broken_pe_after_1_fastqc.html").exists() },
-                { assert file("$outputDir/QC/fastqc/broken_se_after_fastqc.html").exists() }
+                { assert file("$outputDir/QC/fastqc/broken_se_after_fastqc.html").exists() },
+                // a sample that passes fq lint is not repaired
+                { assert file("$outputDir/QC/fastqc/clean_se_fastqc.html").exists() },
+                { assert !file("$outputDir/QC/fastqc/clean_se_after_fastqc.html").exists() }
             )
         }
     }

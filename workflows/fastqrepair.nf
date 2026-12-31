@@ -127,7 +127,6 @@ workflow FASTQREPAIR {
     //
     ch_repaired_fastq = channel.empty()
     FASTQ_REPAIR_WIPERTOOLS (ch_tobewiped_fastq)
-    ch_versions = ch_versions.mix(FASTQ_REPAIR_WIPERTOOLS.out.versions.first())
 
     FASTQ_REPAIR_WIPERTOOLS.out.wiped_fastq
     | map { meta, fq -> [['id':meta.sample_id, 'single_end':meta.single_end], meta.mate, fq]}
@@ -167,12 +166,14 @@ workflow FASTQREPAIR {
     }
 
     // Samples that passed fq lint were not repaired, but are part of the output like the others
+    // `repaired` tells the two apart in FastQC: only the repaired reads are labelled as `_after`
+    ch_fastqc = ch_final.map { meta, fq -> [meta + [repaired: true], fq] }.mix(ch_clean)
     ch_final = ch_final.mix(ch_clean)
 
     //
     // Assess QC of all fastq files (both single and paired end)
     //
-    FASTQC ( ch_final )
+    FASTQC ( ch_fastqc )
     ch_multiqc_files = ch_multiqc_files.mix(FASTQC.out.zip.map{ _meta, file -> file })
 
     //

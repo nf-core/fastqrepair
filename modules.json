@@ -32,22 +32,22 @@
                     },
                     "wipertools/fastqgather": {
                         "branch": "master",
-                        "git_sha": "41dfa3f7c0ffabb96a6a813fe321c6d1cc5b6e46",
+                        "git_sha": "1902feeb5f08e695aa9bd14a854af7bb8946705e",
                         "installed_by": ["modules"]
                     },
                     "wipertools/fastqscatter": {
                         "branch": "master",
-                        "git_sha": "41dfa3f7c0ffabb96a6a813fe321c6d1cc5b6e46",
+                        "git_sha": "1902feeb5f08e695aa9bd14a854af7bb8946705e",
                         "installed_by": ["modules"]
                     },
                     "wipertools/fastqwiper": {
                         "branch": "master",
-                        "git_sha": "41dfa3f7c0ffabb96a6a813fe321c6d1cc5b6e46",
+                        "git_sha": "1902feeb5f08e695aa9bd14a854af7bb8946705e",
                         "installed_by": ["modules"]
                     },
                     "wipertools/reportgather": {
                         "branch": "master",
-                        "git_sha": "41dfa3f7c0ffabb96a6a813fe321c6d1cc5b6e46",
+                        "git_sha": "1902feeb5f08e695aa9bd14a854af7bb8946705e",
                         "installed_by": ["modules"]
                     }
                 }

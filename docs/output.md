@@ -71,7 +71,7 @@ The reports of the cleaning task and of the re-pairing are summarised in a table
 
 [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) gives general quality metrics about your sequenced reads. It provides information about the quality score distribution across your reads, per base sequence content (%A/T/G/C), adapter contamination and overrepresented sequences. For further reading and documentation see the [FastQC help pages](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/).
 
-With `--fastqc_before`, FastQC also runs on the reads recovered by gzrt, before they are repaired, and the file names end in `_before` and `_after`. FastQC may fail on reads that are still malformed: the sample then has no `_before` report.
+With `--fastqc_before`, FastQC also runs on the reads recovered by gzrt, before they are repaired, and the file names end in `_before` and `_after`. Samples that pass `fq lint` are not repaired: their file names have no suffix. FastQC may fail on reads that are still malformed: the sample then has no `_before` report.
 
 <details markdown="1">
 <summary>Output files</summary>
