@@ -71,6 +71,41 @@ nextflow_pipeline {
         }
     }
 
+    test("a run with only clean samples repairs nothing and succeeds") {
+
+        when {
+            params {
+                def fixtures = "${projectDir}/tests/fixtures"
+                def samplesheet = File.createTempFile("samplesheet_fq_lint", ".csv")
+                samplesheet.deleteOnExit()
+                samplesheet.text = [
+                    "sample,fastq_1,fastq_2",
+                    "clean_pe,${fixtures}/clean_pe_1.fastq,${fixtures}/clean_pe_2.fastq",
+                    "clean_se,${fixtures}/clean_se.fastq,"
+                ].join("\n") + "\n"
+
+                input  = samplesheet.absolutePath
+                outdir = "$outputDir"
+            }
+        }
+
+        then {
+            def repaired = "$outputDir/repaired"
+
+            assertAll(
+                { assert workflow.success },
+                { assert !workflow.stdout.join("\n").contains("No non-empty FASTQ files") },
+                { assert path("$outputDir/repaired_samplesheet.csv").readLines() == [
+                    "sample,fastq_1,fastq_2",
+                    "clean_pe,${repaired}/clean_pe_1.fastq.gz,${repaired}/clean_pe_2.fastq.gz",
+                    "clean_se,${repaired}/clean_se.fastq.gz,"
+                ] },
+                { assert file("$outputDir/QC/fastqc/clean_se_fastqc.html").exists() },
+                { assert path("$outputDir/QC/multiqc/multiqc_report.html").text.contains("fq lint") }
+            )
+        }
+    }
+
     test("skip_fq_lint repairs all the samples and writes no lint status") {
 
         when {

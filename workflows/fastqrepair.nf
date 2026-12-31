@@ -95,11 +95,10 @@ workflow FASTQREPAIR {
         : !isFastqFileEmpty(fileList[0]) && !isFastqFileEmpty(fileList[1])}
     | set { ch_tobewiped_fastq }
 
-    // If all input files are empty, then skip the rest of the pipeline
-    ch_tobewiped_fastq
-    | ifEmpty {
-        log.warn "No non-empty FASTQ files found after GZRT. Skipping the rest of the pipeline!"
-    }
+    // Warn if all the files to be repaired are empty. There are none when all the samples pass fq lint
+    ch_to_repair.count()
+        .combine(ch_tobewiped_fastq.count())
+        .subscribe { to_repair, to_wipe -> if (to_repair > 0 && to_wipe == 0) log.warn "No non-empty FASTQ files found after GZRT. Nothing to repair!" }
 
     // If ch_tobewiped_fastq has a size < ch_to_repair but > zero, then some files were empty and we need to log.warn them
     ch_to_repair.map { meta, _fastq -> meta.id }
@@ -111,7 +110,8 @@ workflow FASTQREPAIR {
         .collect()
         .set { subset_ids }
 
-    all_ids.minus(subset_ids).subscribe{ id_list -> if (id_list.size > 0) log.warn "FASTQ files with the following meta.ids are empty: ${id_list.join(', ')}" }
+    // collect() emits nothing for an empty channel
+    all_ids.ifEmpty([]).minus(subset_ids.ifEmpty([])).subscribe{ id_list -> if (id_list.size > 0) log.warn "FASTQ files with the following meta.ids are empty: ${id_list.join(', ')}" }
 
     //
     // Optional QC of the recovered, not yet repaired, reads. The input files are not used because
