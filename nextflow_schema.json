@@ -66,6 +66,13 @@
                     "help_text": "By default, the input files are checked with `fq lint` and the samples that pass are not repaired: they are only copied (and compressed, if needed) to the output folder, where they are named like the repaired reads. Use this option to repair all the samples regardless.",
                     "fa_icon": "fas fa-puzzle-piece"
                 },
+                "fastqc_before": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Run FastQC also on the reads before the repair.",
+                    "help_text": "FastQC runs on the reads recovered by gzrt, before they are cleaned and re-paired. The MultiQC report then shows each sample as `<sample>_before` and `<sample>_after`. Samples that pass fq lint are not repaired and have no `_before` report.",
+                    "fa_icon": "fas fa-puzzle-piece"
+                },
                 "publish_all_tools": {
                     "type": "boolean",
                     "default": false,

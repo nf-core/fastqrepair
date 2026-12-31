@@ -246,6 +246,32 @@ def fqLintPassed(String report) {
 }
 
 //
+// First number captured by the regex in a report or log, 0 if there is none
+//
+def countInText(String text, String regex) {
+    def match = text =~ regex
+    return match.find() ? match.group(1) as long : 0
+}
+
+//
+// Row of the MultiQC "FASTQ repair summary" table, from the FastqWiper reports of a sample (one per
+// mate) and, if its reads were re-paired, the log of BBMap repair.sh
+//
+def repairSummaryRow(String sample, List reports, String bbmap_log) {
+    def reads_in = 0
+    def clean = 0
+    def fixed = 0
+    reports.each { report ->
+        reads_in += Math.round((countInText(report, /Total lines: (\d+)/) - countInText(report, /Blank lines: (\d+)/)) / 4)
+        clean += countInText(report, /Clean reads: (\d+)/)
+        fixed += countInText(report, /of which (\d+) fixed/)
+    }
+    def unpaired = bbmap_log == null ? 0 : countInText(bbmap_log, /Singletons:\s+(\d+) reads/)
+
+    return [sample, reads_in, clean - unpaired, reads_in - clean, fixed, unpaired].join('\t')
+}
+
+//
 // Generate methods description for MultiQC
 //
 def toolCitationText() {

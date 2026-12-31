@@ -1,0 +1,33 @@
+{
+    "paired-end outputs, repair summary table and FastQC before and after the repair": {
+        "content": [
+            [
+                "Sample\tReads in\tReads out\tReads dropped\tHeaders fixed\tUnpaired removed",
+                "broken_pe\t6\t4\t1\t0\t1",
+                "broken_se\t12\t11\t1\t0\t0"
+            ],
+            {
+                "BBMAP_REPAIR": {
+                    "bbmap": 40.06
+                },
+                "FASTQC": {
+                    "fastqc": "0.13.0"
+                },
+                "FASTQC_BEFORE": {
+                    "fastqc": "0.13.0"
+                },
+                "WIPERTOOLS_FASTQSCATTER": {
+                    "wipertools fastqscatter": "1.0.3"
+                },
+                "Workflow": {
+                    "nf-core/fastqrepair": "v1.2.0"
+                }
+            }
+        ],
+        "timestamp": "2026-12-30T00:42:54.124552918",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    }
+}

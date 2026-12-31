@@ -44,6 +44,8 @@ An [example samplesheet](../assets/samplesheet.csv) has been provided with the p
 
 By default, the reads are first checked with [fq lint](https://github.com/stjude-rust-labs/fq) and the samples that pass are not repaired, which saves time when you run the pipeline over many files that are mostly fine. They are copied to the output folder (compressed, if they were not) with the same names as the repaired reads, and they still get a FastQC and a MultiQC report. Use `--skip_fq_lint` to repair all the samples regardless. See the [output documentation](output.md#fq-lint) for details.
 
+The MultiQC report shows the [repair summary](output.md#repair-summary) of each repaired sample. Add `--fastqc_before` to compare the FastQC results of the reads before and after the repair.
+
 ## Using the repaired reads as input of another pipeline
 
 The pipeline writes `repaired_samplesheet.csv` to the output folder. It lists the repaired (and clean) samples in the samplesheet format of nf-core pipelines, so it can be given as `--input` to a downstream pipeline:

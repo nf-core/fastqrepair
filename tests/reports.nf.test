@@ -1,0 +1,55 @@
+nextflow_pipeline {
+
+    name "Test the paired-end outputs, the repair summary and the FastQC before the repair"
+    script "../main.nf"
+
+    tag "pipeline"
+    tag "reports"
+
+    test("paired-end outputs, repair summary table and FastQC before and after the repair") {
+
+        when {
+            params {
+                // the file paths of a samplesheet are checked from the launch directory, so it needs absolute paths
+                def fixtures = "${projectDir}/tests/fixtures"
+                def samplesheet = File.createTempFile("samplesheet_reports", ".csv")
+                samplesheet.deleteOnExit()
+                samplesheet.text = [
+                    "sample,fastq_1,fastq_2",
+                    "broken_pe,${fixtures}/broken_pe_1.fastq,${fixtures}/broken_pe_2.fastq",
+                    "broken_se,${fixtures}/broken_se.fastq,"
+                ].join("\n") + "\n"
+
+                input         = samplesheet.absolutePath
+                outdir        = "$outputDir"
+                fastqc_before = true
+                // FastqWiper splits by lines: with more chunks, the reads of such tiny files would be cut
+                num_splits    = 1
+            }
+        }
+
+        then {
+            def headers = { name -> path("$outputDir/repaired/${name}").linesGzip.findAll { line -> line.startsWith("@") } }
+            def summary = path("$outputDir/QC/repair_summary/fastq_repair_summary_mqc.tsv").readLines().findAll { line -> !line.startsWith("#") }
+
+            assertAll(
+                { assert workflow.success },
+                // each mate under its own name, and the read left without a mate in the singletons
+                { assert headers("broken_pe_1.fastq.gz") == ["@read1 1:N:0:1", "@read3 1:N:0:1"] },
+                { assert headers("broken_pe_2.fastq.gz") == ["@read1 2:N:0:1", "@read3 2:N:0:1"] },
+                { assert headers("broken_pe_singleton.fastq.gz") == ["@read2 2:N:0:1"] },
+                // sample, reads in, reads out, reads dropped, headers fixed, unpaired removed
+                { assert summary.contains("broken_pe\t6\t4\t1\t0\t1") },
+                { assert snapshot(
+                    summary,
+                    // versions file without the Nextflow version, since the pipeline is tested on multiple Nextflow versions
+                    removeNextflowVersion("$outputDir/pipeline_info/nf_core_fastqrepair_software_mqc_versions.yml")
+                    ).match() },
+                { assert path("$outputDir/QC/multiqc/multiqc_report.html").text.contains("FASTQ repair summary") },
+                { assert file("$outputDir/QC/fastqc/broken_pe_before_1_fastqc.html").exists() },
+                { assert file("$outputDir/QC/fastqc/broken_pe_after_1_fastqc.html").exists() },
+                { assert file("$outputDir/QC/fastqc/broken_se_after_fastqc.html").exists() }
+            )
+        }
+    }
+}
