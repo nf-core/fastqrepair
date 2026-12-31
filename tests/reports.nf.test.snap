@@ -19,15 +19,24 @@
                 "FQ_LINT": {
                     "fq": "0.12.0"
                 },
+                "WIPERTOOLS_FASTQGATHER": {
+                    "wipertools": "1.0.2"
+                },
                 "WIPERTOOLS_FASTQSCATTER": {
-                    "wipertools fastqscatter": "1.0.3"
+                    "wipertools": "1.0.3"
+                },
+                "WIPERTOOLS_FASTQWIPER": {
+                    "wipertools": "1.0.2"
+                },
+                "WIPERTOOLS_REPORTGATHER": {
+                    "wipertools": "1.0.1"
                 },
                 "Workflow": {
                     "nf-core/fastqrepair": "v1.2.0"
                 }
             }
         ],
-        "timestamp": "2026-12-31T10:04:59.555572023",
+        "timestamp": "2026-12-31T10:16:43.037456282",
         "meta": {
             "nf-test": "0.9.4",
             "nextflow": "25.10.4"

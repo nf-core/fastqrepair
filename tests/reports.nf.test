@@ -24,8 +24,6 @@ nextflow_pipeline {
                 input         = samplesheet.absolutePath
                 outdir        = "$outputDir"
                 fastqc_before = true
-                // FastqWiper splits by lines: with more chunks, the reads of such tiny files would be cut
-                num_splits    = 1
             }
         }
 
