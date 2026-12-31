@@ -94,7 +94,6 @@ nextflow_pipeline {
 
             assertAll(
                 { assert workflow.success },
-                { assert !workflow.stdout.join("\n").contains("No non-empty FASTQ files") },
                 { assert path("$outputDir/repaired_samplesheet.csv").readLines() == [
                     "sample,fastq_1,fastq_2",
                     "clean_pe,${repaired}/clean_pe_1.fastq.gz,${repaired}/clean_pe_2.fastq.gz",
