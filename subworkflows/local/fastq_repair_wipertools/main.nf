@@ -31,7 +31,7 @@ workflow FASTQ_REPAIR_WIPERTOOLS {
     mate        = the position of the file in the original paired-end input (null for single-end)
     */
     ch_scattered_fastq = WIPERTOOLS_FASTQSCATTER.out.fastq_chunks.flatMap {
-        meta, fastqList -> fastqList.collect {
+        meta, fastqList -> [fastqList].flatten().collect {
             fastq -> tuple("id": (fastq.name.endsWith(".gz") ? fastq.getBaseName(2) : fastq.baseName),
             "mate_id":meta.id, "sample_id":meta.sample_id, "single_end": meta.single_end, "mate": meta.mate, fastq) } }
 

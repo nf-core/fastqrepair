@@ -3,12 +3,14 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## v[1.2.0](https://github.com/nf-core/fastqrepair/releases/tag/1.2.0) - Kigali SkyBlue [16/11/2026]
+## v[1.2.0](https://github.com/nf-core/fastqrepair/releases/tag/1.2.0) - Kigali SkyBlue [04/01/2027]
 
 nf-core/tools v4.2.2 update
 
 ### `Added`
 
+- [#33](https://github.com/nf-core/fastqrepair/issues/33) - A "FASTQ repair summary" table in the MultiQC report (also in `QC/repair_summary/`): reads in, reads out, reads dropped, headers fixed and unpaired reads removed of each repaired sample
+- [#34](https://github.com/nf-core/fastqrepair/issues/34) - `--fastqc_before` runs FastQC also on the recovered, not yet repaired, reads, to compare them with the repaired ones
 - [#38](https://github.com/nf-core/fastqrepair/issues/38) - The input reads are checked with [fq lint](https://github.com/stjude-rust-labs/fq) first, and the samples that pass are not repaired: their reads are copied (and compressed, if needed) to `repaired/` with the same names as repaired reads, and they still get FastQC and MultiQC reports. A sample is only skipped if its lint log looks clean; if lint fails or cannot run, it is repaired as before. The result of each sample is shown in a MultiQC table and written to `QC/fq_lint/fq_lint_status_mqc.tsv`. Use `--skip_fq_lint` to repair all the samples. Based on the work of [@fhausmann](https://github.com/fhausmann) in [PR #21](https://github.com/nf-core/fastqrepair/pull/21)
 - [#36](https://github.com/nf-core/fastqrepair/issues/36) - `repaired_samplesheet.csv` is written to the output folder: a samplesheet of the reads in `repaired/` (single- and paired-end), to be used as `--input` of a downstream pipeline
 
@@ -17,12 +19,17 @@ nf-core/tools v4.2.2 update
 - [PR #55](https://github.com/nf-core/fastqrepair/pull/55) - Template update for nf-core/tools v4.1.0
 - [PR #60](https://github.com/nf-core/fastqrepair/pull/60) - Template update for nf-core/tools v4.2.1. `nf-schema` bumped to `2.7.3`; the new `manifest.diagram` field points to the workflow diagram
 - [PR #62](https://github.com/nf-core/fastqrepair/pull/62) - Template update for nf-core/tools v4.2.2
+- Updated the `bbmap/repair` module
 - Replaced `fix_linting.yml` with `fix-linting.yml`, a call to the shared `nf-core/actions` reusable workflow, and moved `seqeralabs/action-tower-launch` to `v2.4.0` (automated patch PRs [#56](https://github.com/nf-core/fastqrepair/pull/56) and [#57](https://github.com/nf-core/fastqrepair/pull/57))
 
 ### `Fixed`
 
 - [#68](https://github.com/nf-core/fastqrepair/pull/68) - The `wipertools` modules were updated to 1.1.6: `fastqscatter` split the reads by lines or bytes, so reads at chunk boundaries were cut and then discarded ([mazzalab/fastqwiper#36](https://github.com/mazzalab/fastqwiper/pull/36))
-
+- [#37](https://github.com/nf-core/fastqrepair/issues/37) - Removed a leftover debug print of each file name published by `BBMAP_REPAIR`. Contributed by [@tranphuongminh2346](https://github.com/tranphuongminh2346) in [PR #66](https://github.com/nf-core/fastqrepair/pull/66)
+- The repaired paired-end reads could be swapped between `_1` and `_2`, as the mates were paired up in task completion order
+- The `_singleton.fastq.gz` file could be overwritten by the log of `repair.sh`
+- The pipeline failed with `--num_splits 1`
+- `--qin` was not passed to `repair.sh` and its log was empty, fixed by the `bbmap/repair` module update
 - [#46](https://github.com/nf-core/fastqrepair/issues/46) - The mate (R1/R2) of a paired-end file is now taken from its position in the input instead of being guessed from `_1_`/`_2_` substrings of the file name, which could publish a mate under the wrong name. Contributed by [@sapunyangkut](https://github.com/sapunyangkut) in [PR #51](https://github.com/nf-core/fastqrepair/pull/51)
 
 ## v[1.1.1](https://github.com/nf-core/fastqrepair/releases/tag/1.1.1) - Reggina Amaranth [27/08/2026]

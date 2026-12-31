@@ -15,6 +15,7 @@ The nf-core/fastqrepair pipeline is built using [Nextflow](https://www.nextflow.
     - fastqc/
     - fq_lint/
     - multiqc/
+    - repair_summary/
   - repaired/
   - repaired_samplesheet.csv
 ```
@@ -23,7 +24,7 @@ The nf-core/fastqrepair pipeline is built using [Nextflow](https://www.nextflow.
 <summary>Folders content</summary>
 
 - `pipeline_info` contains report metrics generated during the [workflow execution](#pipeline-information)
-- `QC` contains the [fq lint](#fq-lint) status of the samples, [FastQC](#fastqc) QC analysis results and [MultiQC](#multiqc) reports
+- `QC` contains the [fq lint](#fq-lint) status of the samples, [FastQC](#fastqc) QC analysis results, the [repair summary](#repair-summary) and [MultiQC](#multiqc) reports
 - `repaired` contains the fastq files of all the samples and the quality reports of the repaired ones
   - `mysampleA_1.fastq.gz` (and `mysampleA_2.fastq.gz`) are the repaired fastq files of a paired-end sample, `mysampleC.fastq.gz` that of a single-end sample
   - `mysampleA_1.report` (and `mysampleA_2.report`) are the summaries of the cleaning task
@@ -54,14 +55,28 @@ mysampleA,<output folder>/repaired/mysampleA_1.fastq.gz,<output folder>/repaired
 mysampleC,<output folder>/repaired/mysampleC.fastq.gz,
 ```
 
-### FastQC
+### Repair summary
 
-[FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) gives general quality metrics about your sequenced reads. It provides information about the quality score distribution across your reads, per base sequence content (%A/T/G/C), adapter contamination and overrepresented sequences. For further reading and documentation see the [FastQC help pages](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/).
+The reports of the cleaning task and of the re-pairing are summarised in a table of the MultiQC report, with one row per repaired sample. For paired-end samples, the reads of both mates are counted.
 
 <details markdown="1">
 <summary>Output files</summary>
 
-- `fastqc/`
+- `QC/repair_summary/`
+  - `fastq_repair_summary_mqc.tsv`: for each sample, the reads in, the reads out, the malformed reads dropped, the headers fixed and the unpaired reads removed. Reads in is estimated as the number of non-blank lines divided by 4.
+
+</details>
+
+### FastQC
+
+[FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) gives general quality metrics about your sequenced reads. It provides information about the quality score distribution across your reads, per base sequence content (%A/T/G/C), adapter contamination and overrepresented sequences. For further reading and documentation see the [FastQC help pages](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/).
+
+With `--fastqc_before`, FastQC also runs on the reads recovered by gzrt, before they are repaired, and the file names end in `_before` and `_after`. FastQC may fail on reads that are still malformed: the sample then has no `_before` report.
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `QC/fastqc/`
   - `*_fastqc.html`: FastQC report containing quality metrics.
   - `*_fastqc.zip`: Zip archive containing the FastQC report, tab-delimited data file and plot images.
 
