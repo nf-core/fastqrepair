@@ -21,7 +21,7 @@ nf-core/tools v4.2.2 update
 
 ### `Fixed`
 
-- The `wipertools` modules were updated to 1.1.6: `fastqscatter` split the reads by lines or bytes, so reads at chunk boundaries were cut and then discarded ([mazzalab/fastqwiper#36](https://github.com/mazzalab/fastqwiper/pull/36))
+- [#68](https://github.com/nf-core/fastqrepair/pull/68) - The `wipertools` modules were updated to 1.1.6: `fastqscatter` split the reads by lines or bytes, so reads at chunk boundaries were cut and then discarded ([mazzalab/fastqwiper#36](https://github.com/mazzalab/fastqwiper/pull/36))
 
 - [#46](https://github.com/nf-core/fastqrepair/issues/46) - The mate (R1/R2) of a paired-end file is now taken from its position in the input instead of being guessed from `_1_`/`_2_` substrings of the file name, which could publish a mate under the wrong name. Contributed by [@sapunyangkut](https://github.com/sapunyangkut) in [PR #51](https://github.com/nf-core/fastqrepair/pull/51)
 
