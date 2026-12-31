@@ -38,12 +38,6 @@
                         "test_2_gather.report:md5,c92b67f8871102aa12c2c22abb44a1c1"
                     ]
                 ],
-                "2": [
-                    "versions.yml:md5,0a8d3b3b5a6d4e32ec33a942384a5a32",
-                    "versions.yml:md5,3097b9420d0e240f5f6e76ab4413ad73",
-                    "versions.yml:md5,88612412afda0dbc0234fbff78af133e",
-                    "versions.yml:md5,cad7ed5544aca848ee85fbd0b39c5fe1"
-                ],
                 "report": [
                     [
                         {
@@ -59,12 +53,6 @@
                         },
                         "test_2_gather.report:md5,c92b67f8871102aa12c2c22abb44a1c1"
                     ]
-                ],
-                "versions": [
-                    "versions.yml:md5,0a8d3b3b5a6d4e32ec33a942384a5a32",
-                    "versions.yml:md5,3097b9420d0e240f5f6e76ab4413ad73",
-                    "versions.yml:md5,88612412afda0dbc0234fbff78af133e",
-                    "versions.yml:md5,cad7ed5544aca848ee85fbd0b39c5fe1"
                 ],
                 "wiped_fastq": [
                     [
@@ -88,7 +76,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-08-09T12:06:25.197086662",
+        "timestamp": "2026-12-31T09:08:49.587763854",
         "meta": {
             "nf-test": "0.9.4",
             "nextflow": "25.10.4"

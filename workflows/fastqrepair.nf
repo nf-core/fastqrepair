@@ -116,7 +116,6 @@ workflow FASTQREPAIR {
     //
     ch_repaired_fastq = channel.empty()
     FASTQ_REPAIR_WIPERTOOLS (ch_tobewiped_fastq)
-    ch_versions = ch_versions.mix(FASTQ_REPAIR_WIPERTOOLS.out.versions.first())
 
     FASTQ_REPAIR_WIPERTOOLS.out.wiped_fastq
     | map { meta, fq -> [meta.subMap('sample_id', 'single_end'), fq]}
