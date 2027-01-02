@@ -24,7 +24,7 @@
 
 - [Wipertools](https://github.com/mazzalab/fastqwiper)
 
-> MazzaLab, Tommaso Mazza, & Jose F Oviedo. (2025). mazzalab/fastqwiper: v1.1.5 (v1.1.5). Zenodo. [https://doi.org/10.5281/zenodo.14774039](https://doi.org/10.5281/zenodo.14774039)
+> MazzaLab, Tommaso Mazza, & Jose F Oviedo. (2026). mazzalab/fastqwiper: v1.1.6 (v1.1.6). Zenodo. [https://doi.org/10.5281/zenodo.25773378](https://doi.org/10.5281/zenodo.25773378)
 
 - [BBMap](http://sourceforge.net/projects/bbmap/)
 

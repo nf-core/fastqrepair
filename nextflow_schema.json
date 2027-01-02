@@ -43,6 +43,7 @@
                     "enum": [33, 64],
                     "default": 33,
                     "description": "the ASCII offset for BBMap (33=Sanger, 64=old Solexa).",
+                    "help_text": "Not applied to the samples that pass `fq lint`, unless `--skip_fq_lint` is set.",
                     "fa_icon": "fas fa-puzzle-piece"
                 },
                 "alphabet": {
@@ -50,7 +51,7 @@
                     "default": "ACGTN",
                     "pattern": "^[^0-9]+$",
                     "description": "Allowed character in the SEQ line for Wipertools.",
-                    "help_text": "SEQ lines containing characters not listed here will be discarded by Wipertools",
+                    "help_text": "SEQ lines containing characters not listed here will be discarded by Wipertools. Not applied to the samples that pass `fq lint`, unless `--skip_fq_lint` is set.",
                     "fa_icon": "fas fa-solid fa-arrows-left-right-to-line"
                 },
                 "skip_bbmap_repair": {
@@ -64,6 +65,13 @@
                     "default": false,
                     "description": "Skip the fq lint pre-check and repair all the samples.",
                     "help_text": "By default, the input files are checked with `fq lint` and the samples that pass are not repaired: they are only copied (and compressed, if needed) to the output folder, where they are named like the repaired reads. Use this option to repair all the samples regardless.",
+                    "fa_icon": "fas fa-puzzle-piece"
+                },
+                "fastqc_before": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Run FastQC also on the reads before the repair.",
+                    "help_text": "FastQC runs on the reads recovered by gzrt, before they are cleaned and re-paired. The MultiQC report then shows each sample as `<sample>_before` and `<sample>_after`. Samples that pass fq lint are not repaired and have no `_before` report.",
                     "fa_icon": "fas fa-puzzle-piece"
                 },
                 "publish_all_tools": {

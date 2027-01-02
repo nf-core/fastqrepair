@@ -246,6 +246,32 @@ def fqLintPassed(String report) {
 }
 
 //
+// First number captured by the regex in a report or log, 0 if there is none
+//
+def countInText(String text, String regex) {
+    def match = text =~ regex
+    return match.find() ? match.group(1) as long : 0
+}
+
+//
+// Row of the MultiQC "FASTQ repair summary" table, from the FastqWiper reports of a sample (one per
+// mate) and, if its reads were re-paired, the log of BBMap repair.sh
+//
+def repairSummaryRow(String sample, List reports, String bbmap_log) {
+    def reads_in = 0
+    def clean = 0
+    def fixed = 0
+    reports.each { report ->
+        reads_in += Math.round((countInText(report, /Total lines: (\d+)/) - countInText(report, /Blank lines: (\d+)/)) / 4)
+        clean += countInText(report, /Clean reads: (\d+)/)
+        fixed += countInText(report, /of which (\d+) fixed/)
+    }
+    def unpaired = bbmap_log == null ? 0 : countInText(bbmap_log, /Singletons:\s+(\d+) reads/)
+
+    return [sample, reads_in, clean - unpaired, reads_in - clean, fixed, unpaired].join('\t')
+}
+
+//
 // Generate methods description for MultiQC
 //
 def toolCitationText() {
@@ -268,7 +294,7 @@ def toolBibliographyText() {
     def reference_text = [
             params.skip_fq_lint ? "" : "<li>St. Jude Rust Labs. fq: a library to generate and validate FASTQ file pairs [Online]. https://github.com/stjude-rust-labs/fq</li>",
             "<li>Renn, A. M. (2013). The gzip Recovery Toolkit [Online]</li>",
-            "<li>MazzaLab, Tommaso Mazza, & Jose F Oviedo. (2025). mazzalab/fastqwiper: v1.1.5 (v1.1.5). Zenodo, https://doi.org/10.5281/zenodo.14774039</li>",
+            "<li>MazzaLab, Tommaso Mazza, & Jose F Oviedo. (2026). mazzalab/fastqwiper: v1.1.6 (v1.1.6). Zenodo, https://doi.org/10.5281/zenodo.25773378</li>",
             "<li>Bushnell B. (2024). BBMap [Online]</li>",
             "<li>Andrews, S. (2010). FastQC: A Quality Control Tool for High Throughput Sequence Data [Online]</li>",
             "<li>Ewels P, Magnusson M, Lundin S, Käller M. MultiQC: summarize analysis results for multiple tools and samples in a single report. Bioinformatics. 2016 Oct 1;32(19):3047-8. doi: 10.1093/bioinformatics/btw354. Epub 2016 Jun 16. PubMed PMID: 27312411; PubMed Central PMCID: PMC5039924</li>"
