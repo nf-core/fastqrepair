@@ -27,6 +27,8 @@ nf-core/tools v4.2.2 update
 
 - [#68](https://github.com/nf-core/fastqrepair/pull/68) - The `wipertools` modules were updated to 1.1.6: `fastqscatter` split the reads by lines or bytes, so reads at chunk boundaries were cut and then discarded ([mazzalab/fastqwiper#36](https://github.com/mazzalab/fastqwiper/pull/36))
 - [#37](https://github.com/nf-core/fastqrepair/issues/37) - Removed a leftover debug print of each file name published by `BBMAP_REPAIR`. Contributed by [@tranphuongminh2346](https://github.com/tranphuongminh2346) in [PR #66](https://github.com/nf-core/fastqrepair/pull/66)
+- A `sample` name used on more than one row of the samplesheet is now rejected: such rows were not merged, and reads could be lost without a warning
+- The citation of `FastqWiper` was updated to version 1.1.6
 - The repaired paired-end reads could be swapped between `_1` and `_2`, as the mates were paired up in task completion order
 - The `_singleton.fastq.gz` file could be overwritten by the log of `repair.sh`
 - The pipeline failed with `--num_splits 1`

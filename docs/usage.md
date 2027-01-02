@@ -40,9 +40,13 @@ An [example samplesheet](../assets/samplesheet.csv) has been provided with the p
 > [!WARNING]
 > Different file extensions are not allowed _in the same row_, i.e., in the same paired-end sample (e.g., `mysampleA,sample_R1.fastq.gz,sample_R2.fastq`)
 
+Each `sample` name can be used on one row only, as rows are not merged. If a sample was sequenced on several lanes, concatenate its files before running the pipeline.
+
 ## Skipping the repair of clean samples
 
 By default, the reads are first checked with [fq lint](https://github.com/stjude-rust-labs/fq) and the samples that pass are not repaired, which saves time when you run the pipeline over many files that are mostly fine. They are copied to the output folder (compressed, if they were not) with the same names as the repaired reads, and they still get a FastQC and a MultiQC report. Use `--skip_fq_lint` to repair all the samples regardless. See the [output documentation](output.md#fq-lint) for details.
+
+As the samples that pass are copied as they are, `--alphabet` and `--qin` have no effect on them. `fq lint` accepts `N` and lower-case bases whatever the alphabet, with `--qin 64` their quality scores stay Phred+64 while the repaired reads are written as Phred+33, and Windows line endings are kept. Use `--skip_fq_lint` if you need these options applied to all the samples.
 
 The MultiQC report shows the [repair summary](output.md#repair-summary) of each repaired sample. Add `--fastqc_before` to compare the FastQC results of the reads before and after the repair.
 

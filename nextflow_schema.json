@@ -43,6 +43,7 @@
                     "enum": [33, 64],
                     "default": 33,
                     "description": "the ASCII offset for BBMap (33=Sanger, 64=old Solexa).",
+                    "help_text": "Not applied to the samples that pass `fq lint`, unless `--skip_fq_lint` is set.",
                     "fa_icon": "fas fa-puzzle-piece"
                 },
                 "alphabet": {
@@ -50,7 +51,7 @@
                     "default": "ACGTN",
                     "pattern": "^[^0-9]+$",
                     "description": "Allowed character in the SEQ line for Wipertools.",
-                    "help_text": "SEQ lines containing characters not listed here will be discarded by Wipertools",
+                    "help_text": "SEQ lines containing characters not listed here will be discarded by Wipertools. Not applied to the samples that pass `fq lint`, unless `--skip_fq_lint` is set.",
                     "fa_icon": "fas fa-solid fa-arrows-left-right-to-line"
                 },
                 "skip_bbmap_repair": {
