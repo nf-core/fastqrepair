@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Changed`
 
-- The tiny FASTQ files used by the pipeline tests moved from the repository to the `fastqrepair` branch of [nf-core/test-datasets](https://github.com/nf-core/test-datasets/tree/fastqrepair)
+- [PR #75](https://github.com/nf-core/fastqrepair/pull/75) - The tiny FASTQ files used by the pipeline tests moved from the repository to the `fastqrepair` branch of [nf-core/test-datasets](https://github.com/nf-core/test-datasets/tree/fastqrepair)
 
 ## v[1.2.0](https://github.com/nf-core/fastqrepair/releases/tag/1.2.0) - Kigali SkyBlue [04/01/2027]
 
