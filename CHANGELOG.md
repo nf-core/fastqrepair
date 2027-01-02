@@ -20,6 +20,7 @@ nf-core/tools v4.2.2 update
 - [PR #60](https://github.com/nf-core/fastqrepair/pull/60) - Template update for nf-core/tools v4.2.1. `nf-schema` bumped to `2.7.3`; the new `manifest.diagram` field points to the workflow diagram
 - [PR #62](https://github.com/nf-core/fastqrepair/pull/62) - Template update for nf-core/tools v4.2.2
 - Updated the `bbmap/repair` module
+- Regenerated the light logos with Pillow 13.1.0, as required by the `files_unchanged` lint test
 - [PR #72](https://github.com/nf-core/fastqrepair/pull/72) - The workflow diagram shows the samples that skip the repair after `fq lint` and the FastQC before the repair
 - Replaced `fix_linting.yml` with `fix-linting.yml`, a call to the shared `nf-core/actions` reusable workflow, and moved `seqeralabs/action-tower-launch` to `v2.4.0` (automated patch PRs [#56](https://github.com/nf-core/fastqrepair/pull/56) and [#57](https://github.com/nf-core/fastqrepair/pull/57))
 
