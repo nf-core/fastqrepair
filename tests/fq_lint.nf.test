@@ -13,6 +13,7 @@ nextflow_pipeline {
 
         when {
             params {
+                // params.pipelines_testdata_base_path is null inside this block, so the URL is written out
                 def fixtures = "https://raw.githubusercontent.com/nf-core/test-datasets/fastqrepair/testdata"
                 def samplesheet = File.createTempFile("samplesheet_fq_lint", ".csv")
                 samplesheet.deleteOnExit()
