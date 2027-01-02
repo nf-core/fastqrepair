@@ -294,7 +294,7 @@ def toolBibliographyText() {
     def reference_text = [
             params.skip_fq_lint ? "" : "<li>St. Jude Rust Labs. fq: a library to generate and validate FASTQ file pairs [Online]. https://github.com/stjude-rust-labs/fq</li>",
             "<li>Renn, A. M. (2013). The gzip Recovery Toolkit [Online]</li>",
-            "<li>MazzaLab, Tommaso Mazza, & Jose F Oviedo. (2025). mazzalab/fastqwiper: v1.1.5 (v1.1.5). Zenodo, https://doi.org/10.5281/zenodo.14774039</li>",
+            "<li>MazzaLab, Tommaso Mazza, & Jose F Oviedo. (2026). mazzalab/fastqwiper: v1.1.6 (v1.1.6). Zenodo, https://doi.org/10.5281/zenodo.25773378</li>",
             "<li>Bushnell B. (2024). BBMap [Online]</li>",
             "<li>Andrews, S. (2010). FastQC: A Quality Control Tool for High Throughput Sequence Data [Online]</li>",
             "<li>Ewels P, Magnusson M, Lundin S, Käller M. MultiQC: summarize analysis results for multiple tools and samples in a single report. Bioinformatics. 2016 Oct 1;32(19):3047-8. doi: 10.1093/bioinformatics/btw354. Epub 2016 Jun 16. PubMed PMID: 27312411; PubMed Central PMCID: PMC5039924</li>"
