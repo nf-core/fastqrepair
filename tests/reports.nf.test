@@ -11,7 +11,7 @@ nextflow_pipeline {
         when {
             params {
                 // the file paths of a samplesheet are checked from the launch directory, so it needs absolute paths
-                def fixtures = "${projectDir}/tests/fixtures"
+                def fixtures = "https://raw.githubusercontent.com/nf-core/test-datasets/fastqrepair/testdata"
                 def samplesheet = File.createTempFile("samplesheet_reports", ".csv")
                 samplesheet.deleteOnExit()
                 samplesheet.text = [

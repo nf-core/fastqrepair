@@ -74,7 +74,7 @@ nextflow_pipeline {
 
         when {
             params {
-                def fixtures = "${projectDir}/tests/fixtures"
+                def fixtures = "https://raw.githubusercontent.com/nf-core/test-datasets/fastqrepair/testdata"
                 def samplesheet = File.createTempFile("samplesheet_fq_lint", ".csv")
                 samplesheet.deleteOnExit()
                 samplesheet.text = [

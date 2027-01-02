@@ -22,8 +22,8 @@ nextflow_workflow {
                 """
                 input[0] = Channel.of([
                     [ id:'misleading_1_name', single_end:false ],
-                    [file(params.pipelines_testdata_base_path + 'fastqrepair/testdata/ambiguous_2.fastq', checkIfExists: true),
-                    file(params.pipelines_testdata_base_path + 'fastqrepair/testdata/ambiguous_1.fastq', checkIfExists: true)]
+                    [file(params.pipelines_testdata_base_path + 'testdata/ambiguous_2.fastq', checkIfExists: true),
+                    file(params.pipelines_testdata_base_path + 'testdata/ambiguous_1.fastq', checkIfExists: true)]
                 ])
                 """
             }
@@ -55,7 +55,7 @@ nextflow_workflow {
                 """
                 input[0] = Channel.of([
                     [ id:'solo', single_end:true ],
-                    [file(params.pipelines_testdata_base_path + 'fastqrepair/testdata/ambiguous_1.fastq', checkIfExists: true)]
+                    [file(params.pipelines_testdata_base_path + 'testdata/ambiguous_1.fastq', checkIfExists: true)]
                 ])
                 """
             }

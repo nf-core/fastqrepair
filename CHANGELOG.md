@@ -3,6 +3,12 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v1.2.1dev - [unreleased]
+
+### `Changed`
+
+- The tiny FASTQ files used by the pipeline tests moved from the repository to the `fastqrepair` branch of [nf-core/test-datasets](https://github.com/nf-core/test-datasets/tree/fastqrepair)
+
 ## v[1.2.0](https://github.com/nf-core/fastqrepair/releases/tag/1.2.0) - Kigali SkyBlue [04/01/2027]
 
 nf-core/tools v4.2.2 update
@@ -23,7 +29,6 @@ nf-core/tools v4.2.2 update
 - Regenerated the light logos with Pillow 13.1.0, as required by the `files_unchanged` lint test
 - [PR #72](https://github.com/nf-core/fastqrepair/pull/72) - The workflow diagram shows the samples that skip the repair after `fq lint` and the FastQC before the repair
 - Replaced `fix_linting.yml` with `fix-linting.yml`, a call to the shared `nf-core/actions` reusable workflow, and moved `seqeralabs/action-tower-launch` to `v2.4.0` (automated patch PRs [#56](https://github.com/nf-core/fastqrepair/pull/56) and [#57](https://github.com/nf-core/fastqrepair/pull/57))
-- The tiny FASTQ files used by the pipeline tests moved from the repository to the `fastqrepair` branch of [nf-core/test-datasets](https://github.com/nf-core/test-datasets/tree/fastqrepair)
 
 ### `Fixed`
 
